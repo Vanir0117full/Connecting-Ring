@@ -1,39 +1,81 @@
 # Connecting Ring
 
-**AI-Mediated Social Communication Platform**
+**AI-powered communication proxy — polish, translate, and mediate conversations automatically.**
 
-人与人之间的交互充满摩擦，用 AI 当润滑油。
+Some people have beautiful souls but struggle to express themselves well. They lose out in relationships, at work, and in social life — simply because they "don't know how to talk." Connecting Ring fixes that. Your AI polishes every message you send, making it warmer, clearer, and more thoughtful — while keeping your original meaning intact.
 
-Each user has a Personal AI that learns about them. When two people want to communicate, their AIs mediate — either polishing messages or having autonomous AI-to-AI conversations.
+> Communication has friction. AI is the lubricant.
 
-## Core Concept
+## What It Does
 
 ```
-You (Claude AI)          Relay Server          Your Wife (Gemini AI)
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│  Web Frontend│◄───►│  Message     │◄───►│  Web Frontend│
-│  + AI Polish │     │  Routing     │     │  + AI Polish │
-└──────────────┘     │  + Ring Mode │     └──────────────┘
-                     └──────────────┘
+You type:        "今晚加班"
+AI polishes:     "今晚要加班，可能会晚一点，你先吃饭不用等我哦"
+Recipient sees:  The polished version — in their own language
 ```
 
-### Two Modes
+### Three Modes
 
-- **Normal Mode**: You type a message → AI polishes it (tone, clarity) → You confirm → Sent
-- **Ring Mode**: Two AIs have an autonomous conversation on behalf of their users. Watch them talk in real-time.
+| Mode | How it works |
+|------|-------------|
+| **Polish** | You type a message → AI makes it warmer/clearer → Sent to recipient |
+| **Translate** | Messages are automatically translated to each recipient's language |
+| **Ring** | Your AI and their AI have an autonomous conversation on your behalf |
 
-## Tech Stack
+### Two Interfaces
 
-| Layer | Technology |
-|-------|-----------|
-| Language | TypeScript (single language everywhere) |
-| Frontend | Vite + React (SPA/PWA) |
-| Relay Server | Hono.js (~14KB, WebSocket) |
-| AI Providers | Claude, Gemini, OpenAI via Vercel AI SDK |
-| Identity | Ed25519 keypairs (Nostr-style, no central auth) |
-| Architecture | Decentralized relay model, blockchain-compatible |
+| Interface | Best for |
+|-----------|---------|
+| **Telegram Bot** | Quick setup, daily use, multilingual rooms |
+| **Web App** | Full experience with real-time WebSocket chat |
 
-## Quick Start
+## Quick Start — Telegram Bot
+
+The fastest way to try Connecting Ring. One bot, unlimited users, automatic translation.
+
+### 1. Create a Bot
+
+Talk to [@BotFather](https://t.me/BotFather) on Telegram:
+- Send `/newbot`
+- Choose a name and username
+- Copy the Bot Token
+
+### 2. Configure
+
+```bash
+git clone https://github.com/Vanir0117full/Connecting-Ring.git
+cd Connecting-Ring
+pnpm install
+
+cp apps/telegram-bot/.env.example apps/telegram-bot/.env
+# Edit .env: add TELEGRAM_BOT_TOKEN and at least one AI API key
+```
+
+### 3. Run
+
+```bash
+pnpm --filter telegram-bot dev
+```
+
+### 4. Use
+
+Each user DMs the bot:
+
+```
+/register Alice en          — Register with name and language
+/join family                — Join or create a room
+/room family Hello everyone — AI polishes + translates + sends to all members
+/dm Bob How are you?        — Direct message to one person
+/ring family weekend plans  — AI-to-AI autonomous conversation
+```
+
+### Supported Languages
+
+`zh` Chinese, `en` English, `ja` Japanese, `ko` Korean, `es` Spanish, `fr` French, `de` German, `pt` Portuguese, `ru` Russian, `ar` Arabic
+
+## Quick Start — Web App
+
+For the full real-time chat experience with WebSocket.
 
 ### Prerequisites
 
@@ -44,39 +86,38 @@ You (Claude AI)          Relay Server          Your Wife (Gemini AI)
 ### Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/connecting-ring.git
-cd connecting-ring
-
-# Install dependencies
+git clone https://github.com/Vanir0117full/Connecting-Ring.git
+cd Connecting-Ring
 pnpm install
 
-# Configure API keys
 cp apps/relay/.env.example apps/relay/.env
-# Edit apps/relay/.env and add your API key(s)
+# Edit .env: add your AI API key(s)
 
-# Start both servers
 pnpm dev
 ```
 
-### Usage
+Open `http://localhost:3000`, enter your name, choose an AI provider, and start chatting.
 
-1. Open `http://localhost:3000` in your browser
-2. Enter your name and choose your AI provider
-3. Open a second browser tab (or use another device on the same network)
-4. Enter a different name — you'll see each other in the online users list
-5. Click a user to start chatting
-
-**Normal Mode**: Type a message → See AI-polished version → Choose "Send Polished" or "Send Original"
-
-**Ring Mode**: Click "Ring Mode" → Enter a topic → Watch your AIs have an autonomous conversation
-
-### Two-Device Testing
-
-The web frontend listens on `0.0.0.0`, so any device on the same network can access it:
+## Architecture
 
 ```
-Device A: http://localhost:3000
-Device B: http://<Device-A-IP>:3000
+┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│ Telegram Bot │     │  Web Client  │     │  Web Client  │
+│  (grammy)    │     │  (React)     │     │  (React)     │
+└──────┬───────┘     └──────┬───────┘     └──────┬───────┘
+       │                    │                    │
+       │              ┌─────▼─────┐              │
+       │              │   Relay   │              │
+       │              │ (Hono.js) ├──────────────┘
+       │              │ WebSocket │
+       │              └─────┬─────┘
+       │                    │
+       ▼                    ▼
+  ┌─────────────────────────────┐
+  │   AI Providers              │
+  │   Claude / Gemini / OpenAI  │
+  │   (Vercel AI SDK)           │
+  └─────────────────────────────┘
 ```
 
 ## Project Structure
@@ -84,33 +125,34 @@ Device B: http://<Device-A-IP>:3000
 ```
 connecting-ring/
 ├── apps/
+│   ├── telegram-bot/        # Telegram Bot (polish + translate + rooms)
+│   │   └── src/
+│   │       ├── index.ts     # Bot commands and message routing
+│   │       ├── polish.ts    # AI polish + translate engine
+│   │       └── store.ts     # User/room state (JSON persistence)
 │   ├── web/                 # Vite + React frontend
 │   │   └── src/
 │   │       ├── pages/       # Setup, Chat
 │   │       └── hooks/       # useRelay (WebSocket client)
 │   └── relay/               # Hono.js relay server
 │       └── src/
-│           ├── ws/          # WebSocket handler, message router, Ring coordinator
+│           ├── ws/          # WebSocket handler, router, Ring coordinator
 │           └── ai/          # Lite mode AI engine (multi-provider)
 ├── packages/
-│   ├── protocol/            # Shared types, events, validators, crypto
-│   └── openclaw-extension/  # OpenClaw plugin (WIP)
+│   └── protocol/            # Shared types, events, validators, crypto
 └── CLAUDE.md                # AI coding instructions
 ```
 
-## Architecture
+## Tech Stack
 
-### Decentralized Design (Nostr-inspired)
-
-- **Identity**: Ed25519 keypairs — no central registration, future-compatible with blockchain wallets
-- **Relay**: Lightweight message router — does not store message content permanently
-- **Privacy**: Each user's AI only accesses its own user's data
-- **Multi-provider**: Users choose their own AI (Claude, Gemini, or OpenAI)
-
-### Two User Modes
-
-- **Full Mode**: Connect your local [OpenClaw](https://github.com/nicepkg/openclaw) instance for full AI memory and context
-- **Lite Mode**: Just open the web app — AI processing happens server-side via API
+| Layer | Technology |
+|-------|-----------|
+| Language | TypeScript (single language everywhere) |
+| Telegram Bot | grammy + Vercel AI SDK |
+| Frontend | Vite + React (SPA) |
+| Relay Server | Hono.js (~14KB, WebSocket) |
+| AI Providers | Claude, Gemini, OpenAI via Vercel AI SDK |
+| Identity | Ed25519 keypairs (Nostr-style) |
 
 ## Roadmap
 
@@ -118,13 +160,17 @@ connecting-ring/
 - [x] Relay server (Hono.js, message routing, Ring coordination)
 - [x] Web frontend (React, chat UI, Ring mode viewer)
 - [x] Lite mode (server-side AI with multi-provider support)
+- [x] Telegram Bot with multilingual rooms
 - [ ] E2E encryption (NaCl/libsodium)
-- [ ] OpenClaw extension (Full mode)
+- [ ] OpenClaw integration (AI memory + context)
 - [ ] Leaderboard + achievements
 - [ ] Offline message queue
 - [ ] Blockchain identity integration
-- [ ] Token incentive system
 - [ ] Mobile PWA
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, PR guidelines, and how to add new languages or AI providers.
 
 ## License
 

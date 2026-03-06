@@ -12,6 +12,12 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": ["-c", "export NVM_DIR=$HOME/.nvm && . $NVM_DIR/nvm.sh && pnpm --filter relay dev"],
       "port": 3001
+    },
+    {
+      "name": "telegram-bot",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "export NVM_DIR=$HOME/.nvm && . $NVM_DIR/nvm.sh && pnpm --filter telegram-bot dev"],
+      "port": 0
     }
   ]
 }
