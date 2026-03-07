@@ -1,46 +1,96 @@
 # Connecting Ring
 
-**AI-powered communication proxy — polish, translate, and mediate conversations automatically.**
+**Your AI, your voice — personalized AI agents that communicate, negotiate, and resolve conflicts on your behalf.**
 
-Some people have beautiful souls but struggle to express themselves well. They lose out in relationships, at work, and in social life — simply because they "don't know how to talk." Connecting Ring fixes that. Your AI polishes every message you send, making it warmer, clearer, and more thoughtful — while keeping your original meaning intact.
+Every person has a unique personality, communication style, and values. Connecting Ring gives each user a personalized AI agent (powered by [Soul Spec 0.4](https://github.com/openclaw/soul-spec)) that truly understands who they are. When two people need to make a decision together, their AIs can negotiate autonomously — finding common ground while respecting each person's preferences.
 
-> Communication has friction. AI is the lubricant.
+> No one else is building general-purpose AI-to-AI interpersonal communication. This is new territory.
 
-## What It Does
+## Why This Exists
+
+Polishing messages is table stakes — Gemini, ChatGPT, and countless apps already do that. What they **don't** do:
+
+- **Know you personally** — your communication style, values, and boundaries
+- **Speak like you** — not a generic "warm AI", but YOUR voice
+- **Negotiate for you** — two AIs discussing "what's for dinner?" based on each person's real preferences
+- **Reach consensus** — and present both parties with a solution they'd both accept
+
+## Core Features
+
+### 🧠 Soul System — Your AI Personality
+
+Through a guided 5-question interview, your AI learns who you are:
 
 ```
-You type:        "今晚加班"
-AI polishes:     "今晚要加班，可能会晚一点，你先吃饭不用等我哦"
-Recipient sees:  The polished version — in their own language
+Bot: "Your friends would describe your personality as...?"
+You: "Direct, practical, hate small talk"
+
+Bot: "What do you value most in communication?"
+You: "Efficiency and honesty, don't sugarcoat things"
+
+→ AI generates your Soul profile
+→ All future interactions reflect YOUR personality
 ```
 
-### Three Modes
+Your Soul powers everything: message polishing matches your voice, Ring mode conversations sound like you, and negotiations represent your actual preferences.
 
-| Mode | How it works |
-|------|-------------|
-| **Polish** | You type a message → AI makes it warmer/clearer → Sent to recipient |
-| **Translate** | Messages are automatically translated to each recipient's language |
-| **Ring** | Your AI and their AI have an autonomous conversation on your behalf |
+### 🤝 AI Negotiation — Consensus Without Conflict
 
-### Two Interfaces
+The killer feature. Two users' AIs discuss a topic, each armed with their Soul profile:
 
-| Interface | Best for |
-|-----------|---------|
-| **Telegram Bot** | Quick setup, daily use, multilingual rooms |
-| **Web App** | Full experience with real-time WebSocket chat |
+```
+/negotiate family What to eat tonight
 
-## Quick Start — Telegram Bot
+🤝 Zane's AI: I'm craving hotpot, it's been cold lately
+🤝 Wife's AI: Hotpot is too greasy, how about Japanese food?
+🤝 Zane's AI: Japanese works if there's hot soup
+🤝 Wife's AI: Let's go to that sukiyaki place — warm and light
 
-The fastest way to try Connecting Ring. One bot, unlimited users, automatic translation.
+📋 Consensus: Sukiyaki restaurant — warm enough for Zane, light enough for Wife
+```
 
-### 1. Create a Bot
+No arguments. No "whatever you want." Just two AIs finding the best solution for both people.
 
-Talk to [@BotFather](https://t.me/BotFather) on Telegram:
-- Send `/newbot`
-- Choose a name and username
-- Copy the Bot Token
+### 💬 Personalized Polish — Your Voice, Enhanced
 
-### 2. Configure
+Unlike generic AI polishing, Connecting Ring preserves your personality:
+
+| | Generic AI | Connecting Ring |
+|---|---|---|
+| Input: "随便吧" | "好的，都可以呢！" | (direct person) "都行，你定吧" |
+| Input: "随便吧" | "好的，都可以呢！" | (warm person) "都可以的，你来决定吧~" |
+
+Three polish styles: **Light** (typo fixes only), **Normal** (clearer expression), **Warm** (softer tone).
+
+### 🔄 Ring Mode — AI-to-AI Conversation
+
+Your AI and another person's AI have an autonomous conversation about any topic — both speaking in character based on their Soul profiles.
+
+### 🌍 Multilingual Translation
+
+All messages are automatically translated to each recipient's preferred language. Supports 10 languages: Chinese, English, Japanese, Korean, Spanish, French, German, Portuguese, Russian, Arabic.
+
+## Quick Start
+
+### Prerequisites
+
+- Docker (recommended) or Node.js >= 22
+- A Telegram Bot Token (from [@BotFather](https://t.me/BotFather))
+- At least one AI API key (DashScope, Doubao, Claude, Gemini, or OpenAI)
+
+### Run with Docker (Recommended)
+
+```bash
+git clone https://github.com/Vanir0117full/Connecting-Ring.git
+cd Connecting-Ring
+
+cp apps/telegram-bot/.env.example apps/telegram-bot/.env
+# Edit .env: add TELEGRAM_BOT_TOKEN and at least one AI API key
+
+docker compose up -d --build telegram-bot
+```
+
+### Run Locally
 
 ```bash
 git clone https://github.com/Vanir0117full/Connecting-Ring.git
@@ -49,75 +99,79 @@ pnpm install
 
 cp apps/telegram-bot/.env.example apps/telegram-bot/.env
 # Edit .env: add TELEGRAM_BOT_TOKEN and at least one AI API key
-```
 
-### 3. Run
-
-```bash
 pnpm --filter telegram-bot dev
 ```
 
-### 4. Use
-
-Each user DMs the bot:
+### First Steps in Telegram
 
 ```
-/register Alice en          — Register with name and language
-/join family                — Join or create a room
-/room family Hello everyone — AI polishes + translates + sends to all members
-/dm Bob How are you?        — Direct message to one person
-/ring family weekend plans  — AI-to-AI autonomous conversation
+1. /register YourName zh dashscope   — Register with name, language, AI provider
+2. /soul                              — Create your AI personality (5-question interview)
+3. /join family                       — Join a room
+4. /room family Hey everyone          — Send a soul-aware polished message
+5. /negotiate family Weekend plans    — Let the AIs figure it out
 ```
 
-### Supported Languages
+## All Commands
 
-`zh` Chinese, `en` English, `ja` Japanese, `ko` Korean, `es` Spanish, `fr` French, `de` German, `pt` Portuguese, `ru` Russian, `ar` Arabic
+### Identity & Personalization
+| Command | Description |
+|---------|-------------|
+| `/register <name> <lang> [provider]` | Register with name and preferred language |
+| `/soul` | Start Soul interview or view status |
+| `/soul view` | View your AI personality profile |
+| `/soul edit` | Re-do the interview |
+| `/soul delete` | Remove your Soul profile |
+| `/soul export` | Export as Soul Spec 0.4 markdown |
+| `/setlang <code>` | Change language |
+| `/setstyle <light\|normal\|warm>` | Change polish intensity |
+| `/setprovider <id>` | Change AI provider |
 
-## Quick Start — Web App
+### Communication
+| Command | Description |
+|---------|-------------|
+| `/room <room> <message>` | Send polished message to a room |
+| `/dm <name> <message>` | Direct message to one person |
+| `/ring <room> <topic>` | Start AI-to-AI conversation |
+| `/negotiate <room> <topic>` | Start AI negotiation (consensus-seeking) |
+| `/stop` | Stop active Ring or Negotiate session |
 
-For the full real-time chat experience with WebSocket.
-
-### Prerequisites
-
-- Node.js >= 22
-- pnpm (`npm install -g pnpm`)
-- At least one AI API key (Anthropic, Google, or OpenAI)
-
-### Setup
-
-```bash
-git clone https://github.com/Vanir0117full/Connecting-Ring.git
-cd Connecting-Ring
-pnpm install
-
-cp apps/relay/.env.example apps/relay/.env
-# Edit .env: add your AI API key(s)
-
-pnpm dev
-```
-
-Open `http://localhost:3000`, enter your name, choose an AI provider, and start chatting.
+### Rooms & Groups
+| Command | Description |
+|---------|-------------|
+| `/join <room>` | Join or create a room |
+| `/leave <room>` | Leave a room |
+| `/members <room>` | List room members |
+| `/link <room>` | Link a Telegram group to a room |
+| `/unlink` | Unlink group from room |
+| `/pause` / `/resume` | Pause/resume auto-polish in group |
 
 ## Architecture
 
 ```
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│ Telegram Bot │     │  Web Client  │     │  Web Client  │
-│  (grammy)    │     │  (React)     │     │  (React)     │
-└──────┬───────┘     └──────┬───────┘     └──────┬───────┘
-       │                    │                    │
-       │              ┌─────▼─────┐              │
-       │              │   Relay   │              │
-       │              │ (Hono.js) ├──────────────┘
-       │              │ WebSocket │
-       │              └─────┬─────┘
-       │                    │
-       ▼                    ▼
-  ┌─────────────────────────────┐
-  │   AI Providers              │
-  │   Claude / Gemini / OpenAI  │
-  │   (Vercel AI SDK)           │
-  └─────────────────────────────┘
+┌─────────────────────────────────────────────────┐
+│                  Telegram Bot                    │
+│                   (grammy)                       │
+├─────────┬──────────┬────────────┬───────────────┤
+│ Soul    │ Polish   │ Negotiate  │ Ring          │
+│ System  │ Engine   │ Engine     │ Engine        │
+│         │          │            │               │
+│ 5-step  │ Soul-    │ Consensus  │ Autonomous    │
+│ inter-  │ aware    │ seeking    │ AI-to-AI      │
+│ view    │ prompts  │ AI debate  │ conversation  │
+└─────────┴──────────┴────────────┴───────────────┘
+                      │
+              ┌───────▼────────┐
+              │  AI Providers  │
+              │  (Vercel SDK)  │
+              ├────────────────┤
+              │ DashScope/Qwen │
+              │ Doubao         │
+              │ Claude         │
+              │ Gemini         │
+              │ OpenAI         │
+              └────────────────┘
 ```
 
 ## Project Structure
@@ -125,52 +179,86 @@ Open `http://localhost:3000`, enter your name, choose an AI provider, and start 
 ```
 connecting-ring/
 ├── apps/
-│   ├── telegram-bot/        # Telegram Bot (polish + translate + rooms)
+│   ├── telegram-bot/           # Main application
+│   │   ├── Dockerfile
 │   │   └── src/
-│   │       ├── index.ts     # Bot commands and message routing
-│   │       ├── polish.ts    # AI polish + translate engine
-│   │       └── store.ts     # User/room state (JSON persistence)
-│   ├── web/                 # Vite + React frontend
-│   │   └── src/
-│   │       ├── pages/       # Setup, Chat
-│   │       └── hooks/       # useRelay (WebSocket client)
-│   └── relay/               # Hono.js relay server
-│       └── src/
-│           ├── ws/          # WebSocket handler, router, Ring coordinator
-│           └── ai/          # Lite mode AI engine (multi-provider)
+│   │       ├── index.ts        # Bot commands, routing, session management
+│   │       ├── store.ts        # User/Room/Soul state + JSON persistence
+│   │       ├── polish.ts       # AI engine: polish, translate, Ring turns
+│   │       ├── soul.ts         # Soul interview + AI profile generation
+│   │       └── negotiate.ts    # AI negotiation + consensus detection
+│   ├── web/                    # Vite + React frontend (future)
+│   └── relay/                  # Hono.js relay server (future)
 ├── packages/
-│   └── protocol/            # Shared types, events, validators, crypto
-└── CLAUDE.md                # AI coding instructions
+│   └── protocol/               # Shared types, events, validators
+├── docker-compose.yml
+└── CLAUDE.md
+```
+
+## AI Provider Setup
+
+At least one provider is required. Multiple providers enable automatic fallback.
+
+| Provider | Env Variable | Notes |
+|----------|-------------|-------|
+| **DashScope** (Qwen) | `DASHSCOPE_API_KEY` | Best value for Chinese. Use Coding Plan for cheapest rates |
+| **Doubao** | `DOUBAO_API_KEY` + `DOUBAO_MODEL` | Good for Chinese. Requires endpoint ID as model |
+| **Claude** | `ANTHROPIC_API_KEY` | Best quality overall |
+| **Gemini** | `GOOGLE_GENERATIVE_AI_API_KEY` | Good free tier |
+| **OpenAI** | `OPENAI_API_KEY` | Not yet configured |
+
+## Soul Spec Compatibility
+
+Connecting Ring implements the [Soul Spec 0.4](https://github.com/openclaw/soul-spec) standard. Souls created in Connecting Ring can be exported via `/soul export` in standard markdown format:
+
+```markdown
+# SOUL.md
+spec_version: "0.4"
+name: "Zane"
+
+## Personality
+Direct, practical, efficiency-oriented
+
+## Values
+Honesty, efficiency, family
+
+## Communication Style
+Concise, no fluff, says what he means
+
+## Boundaries
+Never sugarcoat or add fake pleasantries
 ```
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Language | TypeScript (single language everywhere) |
-| Telegram Bot | grammy + Vercel AI SDK |
-| Frontend | Vite + React (SPA) |
-| Relay Server | Hono.js (~14KB, WebSocket) |
-| AI Providers | Claude, Gemini, OpenAI via Vercel AI SDK |
-| Identity | Ed25519 keypairs (Nostr-style) |
+| Component | Technology |
+|-----------|-----------|
+| Language | TypeScript (ESM everywhere) |
+| Bot Framework | grammy |
+| AI Integration | Vercel AI SDK (multi-provider) |
+| Providers | DashScope, Doubao, Claude, Gemini |
+| Persistence | JSON file (Docker volume) |
+| Deployment | Docker Compose |
 
 ## Roadmap
 
-- [x] Protocol definition (WebSocket events, Zod validation)
-- [x] Relay server (Hono.js, message routing, Ring coordination)
-- [x] Web frontend (React, chat UI, Ring mode viewer)
-- [x] Lite mode (server-side AI with multi-provider support)
 - [x] Telegram Bot with multilingual rooms
-- [ ] E2E encryption (NaCl/libsodium)
-- [ ] OpenClaw integration (AI memory + context)
-- [ ] Leaderboard + achievements
-- [ ] Offline message queue
-- [ ] Blockchain identity integration
+- [x] Multi-provider AI with automatic fallback
+- [x] Group auto-polish (link Telegram groups)
+- [x] Polish styles (light / normal / warm)
+- [x] Soul System — AI personality via guided interview
+- [x] Soul-aware polishing — messages match your voice
+- [x] AI Negotiation mode — consensus-seeking conversations
+- [x] Ring mode — AI-to-AI autonomous chat
+- [x] Soul Spec 0.4 export
+- [x] Docker deployment
+- [ ] Web App integration with Soul system
+- [ ] Multi-party negotiation (3+ participants)
+- [ ] Negotiation history & analytics
+- [ ] Soul import from external sources
+- [ ] E2E encryption
+- [ ] OpenClaw integration
 - [ ] Mobile PWA
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, PR guidelines, and how to add new languages or AI providers.
 
 ## License
 

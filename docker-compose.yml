@@ -1,0 +1,10 @@
+services:
+  telegram-bot:
+    build:
+      context: .
+      dockerfile: apps/telegram-bot/Dockerfile
+    env_file:
+      - apps/telegram-bot/.env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
